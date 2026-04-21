@@ -1,0 +1,487 @@
+{
+  "id": "reflection_tree_core",
+  "version": "1.0",
+  "metadata": {
+    "description": "Deterministic End-of-Day Reflection Flow based on Control, Orientation, and Radius axes.",
+    "axes": [
+      "Axis 1: Locus of Control",
+      "Axis 2: Orientation",
+      "Axis 3: Radius"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "n01_start",
+      "type": "start",
+      "text": "Initialize evening reflection sequence.",
+      "next": "n02_bridge1",
+      "signal": null
+    },
+    {
+      "id": "n02_bridge1",
+      "type": "bridge",
+      "text": "Welcome to your end-of-day reflection. The goal here is simple: to map how you navigated today's events chronologically and systematically, without judgment. Let's start by looking at where your control was centered today.",
+      "next": "n03_q1",
+      "signal": null
+    },
+    {
+      "id": "n03_q1",
+      "type": "question",
+      "text": "Think about the biggest hurdle or point of friction you faced today. How did you fundamentally respond to it?",
+      "options": [
+        {
+          "text": "I actively searched for a workaround or a new approach.",
+          "signal": "axis1:internal",
+          "next": "n04_q2"
+        },
+        {
+          "text": "I had to wait for other people or the circumstances to change.",
+          "signal": "axis1:external",
+          "next": "n04_q2"
+        },
+        {
+          "text": "I separated what I couldn't control and focused entirely on what I could.",
+          "signal": "axis1:internal",
+          "next": "n04_q2"
+        },
+        {
+          "text": "It felt like external variables continually derailed my plans.",
+          "signal": "axis1:external",
+          "next": "n04_q2"
+        }
+      ]
+    },
+    {
+      "id": "n04_q2",
+      "type": "question",
+      "text": "You noted: '{previous_answer}'. Looking closely at that dynamic, where do you feel the ultimate responsibility for today's outcome landed?",
+      "options": [
+        {
+          "text": "Mostly on my shoulders. I own the resulting output.",
+          "signal": "axis1:internal",
+          "next": "n05_q3"
+        },
+        {
+          "text": "Mostly on others, or on the constraints of the situation.",
+          "signal": "axis1:external",
+          "next": "n05_q3"
+        },
+        {
+          "text": "It was a shared responsibility, but I probably could have done more to influence it.",
+          "signal": "axis1:internal",
+          "next": "n05_q3"
+        },
+        {
+          "text": "It was a shared responsibility, but I was blocked by factors outside my control.",
+          "signal": "axis1:external",
+          "next": "n05_q3"
+        }
+      ]
+    },
+    {
+      "id": "n05_q3",
+      "type": "question",
+      "text": "When considering the unresolved issues from today that you'll have to face tomorrow, what is your primary internal narrative right now?",
+      "options": [
+        {
+          "text": "I'll need to redesign my approach to get them handled.",
+          "signal": "axis1:internal",
+          "next": "n06_decision1"
+        },
+        {
+          "text": "I hope the environment shifts so they can be resolved quietly.",
+          "signal": "axis1:external",
+          "next": "n06_decision1"
+        },
+        {
+          "text": "I plan to initiate direct conversations to break the deadlock.",
+          "signal": "axis1:internal",
+          "next": "n06_decision1"
+        },
+        {
+          "text": "They will persist as long as the current organizational blockers remain in place.",
+          "signal": "axis1:external",
+          "next": "n06_decision1"
+        }
+      ]
+    },
+    {
+      "id": "n06_decision1",
+      "type": "decision",
+      "text": "Evaluating Locus of Control signals.",
+      "rules": [
+        {
+          "condition": "signals.filter(s => s === 'axis1:internal').length >= 2",
+          "next": "n07_ref1_int"
+        },
+        {
+          "condition": "default",
+          "next": "n08_ref1_ext"
+        }
+      ]
+    },
+    {
+      "id": "n07_ref1_int",
+      "type": "reflection",
+      "text": "Based on your responses, you operated heavily from an internal locus of control today. You viewed yourself as the primary driver of outcomes, actively seeking agency even when faced with roadblocks.",
+      "next": "n09_bridge_int",
+      "signal": null
+    },
+    {
+      "id": "n08_ref1_ext",
+      "type": "reflection",
+      "text": "Based on your responses, you operated heavily from an external locus of control today. You experienced the environment as a constraining force, recognizing that many outcomes were dictated by variables outside your direct influence.",
+      "next": "n10_bridge_ext",
+      "signal": null
+    },
+    {
+      "id": "n09_bridge_int",
+      "type": "bridge",
+      "text": "Since you operated with a strong sense of personal agency today, let's explore how you directed that energy relative to the expectations placed upon you.",
+      "next": "n11_q4_int",
+      "signal": null
+    },
+    {
+      "id": "n10_bridge_ext",
+      "type": "bridge",
+      "text": "Since you encountered significant external friction today, let's explore how that environment impacted your sense of obligation and contribution.",
+      "next": "n12_q4_ext",
+      "signal": null
+    },
+    {
+      "id": "n11_q4_int",
+      "type": "question",
+      "text": "Applying your sense of ownership, what was the foundational driver of your effort today?",
+      "options": [
+        {
+          "text": "Maximizing the value I could deliver to the project or team.",
+          "signal": "axis2:contribution",
+          "next": "n13_q5"
+        },
+        {
+          "text": "Ensuring that my high output was visible and fairly recognized.",
+          "signal": "axis2:entitlement",
+          "next": "n13_q5"
+        },
+        {
+          "text": "Resolving complex problems, even if they fell outside my strict scope.",
+          "signal": "axis2:contribution",
+          "next": "n13_q5"
+        },
+        {
+          "text": "Protecting my boundaries so my extra efforts weren't taken for granted.",
+          "signal": "axis2:entitlement",
+          "next": "n13_q5"
+        }
+      ]
+    },
+    {
+      "id": "n12_q4_ext",
+      "type": "question",
+      "text": "Operating within today's constraints, how would you describe your standard for effort today?",
+      "options": [
+        {
+          "text": "I focused on finding small, viable ways to contribute despite the blockers.",
+          "signal": "axis2:contribution",
+          "next": "n13_q5"
+        },
+        {
+          "text": "I expected the organization to physically remove my blockers before I could engage fully.",
+          "signal": "axis2:entitlement",
+          "next": "n13_q5"
+        },
+        {
+          "text": "I proactively shifted my energy to support others who weren't blocked.",
+          "signal": "axis2:contribution",
+          "next": "n13_q5"
+        },
+        {
+          "text": "I felt it was strictly unfair to be held accountable given the lack of infrastructure support.",
+          "signal": "axis2:entitlement",
+          "next": "n13_q5"
+        }
+      ]
+    },
+    {
+      "id": "n13_q5",
+      "type": "question",
+      "text": "When you prioritize the approach of '{previous_answer}', how did it ultimately impact your perception of your role today?",
+      "options": [
+        {
+          "text": "I felt a quiet sense of purpose in what I was able to generate.",
+          "signal": "axis2:contribution",
+          "next": "n14_q6"
+        },
+        {
+          "text": "I felt a recurring sense of deficit regarding what I received in return.",
+          "signal": "axis2:entitlement",
+          "next": "n14_q6"
+        },
+        {
+          "text": "I felt technically satisfied by doing the work itself, regardless of recognition.",
+          "signal": "axis2:contribution",
+          "next": "n14_q6"
+        },
+        {
+          "text": "I felt persistent frustration by the imbalance between my role's demands and reality.",
+          "signal": "axis2:entitlement",
+          "next": "n14_q6"
+        }
+      ]
+    },
+    {
+      "id": "n14_q6",
+      "type": "question",
+      "text": "When you look at your scheduled tasks for tomorrow, what is your immediate cognitive response?",
+      "options": [
+        {
+          "text": "I look forward to building on the momentum of what was started today.",
+          "signal": "axis2:contribution",
+          "next": "n15_decision2"
+        },
+        {
+          "text": "I see a repetitive list of obligations that I am forced to endure.",
+          "signal": "axis2:entitlement",
+          "next": "n15_decision2"
+        },
+        {
+          "text": "I see concrete opportunities to simplify processes for my team.",
+          "signal": "axis2:contribution",
+          "next": "n15_decision2"
+        },
+        {
+          "text": "I see a workload that fundamentally does not align with my compensation or title.",
+          "signal": "axis2:entitlement",
+          "next": "n15_decision2"
+        }
+      ]
+    },
+    {
+      "id": "n15_decision2",
+      "type": "decision",
+      "text": "Evaluating Orientation signals.",
+      "rules": [
+        {
+          "condition": "signals.filter(s => s === 'axis2:contribution').length >= 2",
+          "next": "n16_ref2_cont"
+        },
+        {
+          "condition": "default",
+          "next": "n17_ref2_ent"
+        }
+      ]
+    },
+    {
+      "id": "n16_ref2_cont",
+      "type": "reflection",
+      "text": "Your responses indicate a strong orientation toward contribution today. You anchored your sense of professional value in the output you created and the efforts you freely gave, rather than what you expected to receive.",
+      "next": "n18_bridge3",
+      "signal": null
+    },
+    {
+      "id": "n17_ref2_ent",
+      "type": "reflection",
+      "text": "Your responses indicate an orientation toward an entitlement frame today. Your focus was heavily drawn to metrics of fairness, reciprocity, and assessing whether the environment adequately compensated your baseline presence.",
+      "next": "n18_bridge3",
+      "signal": null
+    },
+    {
+      "id": "n18_bridge3",
+      "type": "bridge",
+      "text": "For the final phase of today's map, let's examine the radius of your attention. We want to understand whose operational reality occupied the true center of your decision-making processes today.",
+      "next": "n19_q7",
+      "signal": null
+    },
+    {
+      "id": "n19_q7",
+      "type": "question",
+      "text": "Thinking about the most intense hour of your day, whose operational needs were you prioritizing at a foundational level?",
+      "options": [
+        {
+          "text": "My own. I needed to focus exclusively on surviving my immediate task list.",
+          "signal": "axis3:self",
+          "next": "n20_q8"
+        },
+        {
+          "text": "My immediate team's. Ensuring we didn't drop the collective ball under pressure.",
+          "signal": "axis3:other",
+          "next": "n20_q8"
+        },
+        {
+          "text": "The end-product or the customer's experience. That was the north star.",
+          "signal": "axis3:other",
+          "next": "n20_q8"
+        },
+        {
+          "text": "My own performance metrics and ensuring my execution looked solid.",
+          "signal": "axis3:self",
+          "next": "n20_q8"
+        }
+      ]
+    },
+    {
+      "id": "n20_q8",
+      "type": "question",
+      "text": "When you encountered a moment of sudden stress or ambiguity today, what was your automatic instinct?",
+      "options": [
+        {
+          "text": "To immediately guard my time horizontally and withdraw my availability.",
+          "signal": "axis3:self",
+          "next": "n21_q9"
+        },
+        {
+          "text": "To check the blast radius to see if my colleagues were also affected.",
+          "signal": "axis3:other",
+          "next": "n21_q9"
+        },
+        {
+          "text": "To step up and absorb the shock so the overarching project wouldn't stall.",
+          "signal": "axis3:other",
+          "next": "n21_q9"
+        },
+        {
+          "text": "To strictly document the issue so I wouldn't be blamed for the subsequent fallout.",
+          "signal": "axis3:self",
+          "next": "n21_q9"
+        }
+      ]
+    },
+    {
+      "id": "n21_q9",
+      "type": "question",
+      "text": "Reflecting on that instinct—'{previous_answer}'—how do you ultimately measure whether today was a 'success'?",
+      "options": [
+        {
+          "text": "By the quiet completion of my personal, isolated deliverables.",
+          "signal": "axis3:self",
+          "next": "n22_decision3"
+        },
+        {
+          "text": "By how much smoother I made the workflow for someone else around me.",
+          "signal": "axis3:other",
+          "next": "n22_decision3"
+        },
+        {
+          "text": "By our collective movement toward the shared organizational goal.",
+          "signal": "axis3:other",
+          "next": "n22_decision3"
+        },
+        {
+          "text": "By confirming that my individual status and professional boundaries were preserved.",
+          "signal": "axis3:self",
+          "next": "n22_decision3"
+        }
+      ]
+    },
+    {
+      "id": "n22_decision3",
+      "type": "decision",
+      "text": "Evaluating Radius signals.",
+      "rules": [
+        {
+          "condition": "signals.filter(s => s === 'axis3:other').length >= 2",
+          "next": "n23_ref3_other"
+        },
+        {
+          "condition": "default",
+          "next": "n24_ref3_self"
+        }
+      ]
+    },
+    {
+      "id": "n23_ref3_other",
+      "type": "reflection",
+      "text": "Your radius of focus today was wide. You operated in an 'other-centric' mode, strategically optimizing for the team, the customer, or the broader mission over your immediate personal convenience.",
+      "next": "n25_bridge4",
+      "signal": null
+    },
+    {
+      "id": "n24_ref3_self",
+      "type": "reflection",
+      "text": "Your radius of focus today was narrow. You operated in a 'self-centric' mode, prioritizing your own preservation, metrics, and boundaries against the demands of the day.",
+      "next": "n25_bridge4",
+      "signal": null
+    },
+    {
+      "id": "n25_bridge4",
+      "type": "bridge",
+      "text": "We have mapped your locus of control, orientation, and focus radius. Now, let's crystallize these structural observations into a single takeaway for the evening.",
+      "next": "n26_q10",
+      "signal": null
+    },
+    {
+      "id": "n26_q10",
+      "type": "question",
+      "text": "As you prepare to shut off your workstation, what is the most strategically accurate closing thought regarding today's effort?",
+      "options": [
+        {
+          "text": "I objectively did what I could with the variables I directly controlled.",
+          "signal": "closing:acceptance",
+          "next": "n27_decision4"
+        },
+        {
+          "text": "Tomorrow fundamentally requires a completely different tactical approach.",
+          "signal": "closing:strategy",
+          "next": "n27_decision4"
+        },
+        {
+          "text": "I need to rest aggressively and reset my cognitive baseline completely.",
+          "signal": "closing:recovery",
+          "next": "n27_decision4"
+        },
+        {
+          "text": "Despite the friction, I left my area of responsibility better than I found it.",
+          "signal": "closing:satisfaction",
+          "next": "n27_decision4"
+        }
+      ]
+    },
+    {
+      "id": "n27_decision4",
+      "type": "decision",
+      "text": "Evaluating accumulated multi-axis overarching signals.",
+      "rules": [
+        {
+          "condition": "signals.filter(s => ['axis1:internal', 'axis2:contribution', 'axis3:other'].includes(s)).length >= 6",
+          "next": "n28_summary_expansive"
+        },
+        {
+          "condition": "signals.filter(s => ['axis1:external', 'axis2:entitlement', 'axis3:self'].includes(s)).length >= 6",
+          "next": "n29_summary_constricted"
+        },
+        {
+          "condition": "default",
+          "next": "n30_summary_hybrid"
+        }
+      ]
+    },
+    {
+      "id": "n28_summary_expansive",
+      "type": "summary",
+      "text": "Final Summary: Today, your posture was Expansive. You operated with a high internal locus of control, a contribution-based orientation, and an other-centric radius. You took distinct ownership of outcomes, gave freely to the work, and maintained strong awareness of the broader context. This is a highly generative state, but requires you to monitor and manage your energy reserves carefully to prevent long-term depletion.",
+      "next": "n31_end",
+      "signal": null
+    },
+    {
+      "id": "n29_summary_constricted",
+      "type": "summary",
+      "text": "Final Summary: Today, your posture was Constricted. You operated with a predominantly external locus of control, an entitlement orientation, and a self-centric radius. You experienced the environment as limiting, focused on what was owed versus what could be given, and guarded your own energy heavily. This state objectively signals a protective survival mode—it is neutral, but worth examining tomorrow to see if small areas of agency can be reclaimed.",
+      "next": "n31_end",
+      "signal": null
+    },
+    {
+      "id": "n30_summary_hybrid",
+      "type": "summary",
+      "text": "Final Summary: Today, your posture was Hybrid. You displayed a pragmatic mix of internal agency and external constraints, realistically balancing your own boundaries with the needs of the team, and weighing your generative contributions against environmental constraints. You adapted dynamically, protecting yourself in some moments and expanding in others. Look at your final thought—'{previous_answer}'—as an analytical indicator of what you need most tonight: strategy, acceptance, or recovery.",
+      "next": "n31_end",
+      "signal": null
+    },
+    {
+      "id": "n31_end",
+      "type": "end",
+      "text": "Your reflection data is safely yours. The psychological metrics from today reset at midnight. Have a solid evening.",
+      "next": null,
+      "signal": null
+    }
+  ]
+}
